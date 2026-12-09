@@ -199,7 +199,7 @@ Pollar order `state` values (`created`, `awaiting_payment`, `processing`, `settl
 
 | # | Item | Sources | Decided by |
 |---|---|---|---|
-| C1 | The two POCs implement **different** internal edge sets: in P05a `REQUIRES_REVIEW` and `FAILED` are terminal except `FAILED → REFUND_*`; in P05c `REQUIRES_REVIEW` can move to any non-initial state, `AWAITING_KYC → QUOTED` exists, and `FAILED` is terminal except the revival edge. | `research/pocs/p05a-pollar/src/ramp-states.ts:79-91`; `research/pocs/p05c-blindpay/src/ramp-states.ts` `EDGES` | ADR-003 or `TakionPay-Server` domain module design (ADR-011) |
+| C1 | The two POCs implement **different** internal edge sets: in P05a `REQUIRES_REVIEW` and `FAILED` are terminal except `FAILED → REFUND_*`; in P05c `REQUIRES_REVIEW` can move to any non-initial state, `AWAITING_KYC → QUOTED` exists, and `FAILED` is terminal except the revival edge. | `research/pocs/p05a-pollar/src/ramp-states.ts:79-91`; `research/pocs/p05c-blindpay/src/ramp-states.ts` `EDGES` | ADR-003 or `TakionPay-Community-Server` domain module design (ADR-011) |
 | C2 | PROJECT_PLAN §5b allows `Approve` "only in the auto-save setup flow", but the BlindPay off-ramp is a per-quote delegation the user must sign. | PROJECT_PLAN §5b; P05c RESULTS §3 | Signing guard policy per intent type (SPEC-SGD) |
 | C3 | ADR-003 index row still says "QR via Manteca or Ripio; ramps via Manteca or BlindPay" while the user decision names Pollar first; P05a shows Pollar cannot do AR. | `docs/adr/README.md`; ADR-003 | ADR-003 revision |
 | C4 | Plan §5 ramp states (11) do not include Manteca refund states `REFUND_IN_PARTNER_BALANCE`, `REFUND_WITHDRAWING` used for QR. | PROJECT_PLAN §5; qr-payment §5b | ADR-003 after P05b |

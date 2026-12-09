@@ -16,7 +16,7 @@ Inspirations, in order:
 
 | # | Product | What we adopt | What we do not adopt |
 |---|---|---|---|
-| 1 | **Cosmos Pay** | Modular payments infrastructure: payment intents with a deny-by-default state machine, rails behind neutral adapters (plugins), idempotency, durable webhook outbox, self-custodial wallet posture, transfers, QR, swaps, separation of responsibilities, room for merchant services later, provider-neutral copy, agent-ready docs | 36-network multichain, hand-rolled Solana stack, payer-pays-gas, checkout that shows network/memo, APISIX/Authentik self-hosting |
+| 1 | **Cosmos Pay** | Modular payments infrastructure: payment intents with a deny-by-default state machine, rails behind neutral adapters (plugins), idempotency, durable webhook outbox, self-custodial wallet posture, transfers, QR, swaps, separation of responsibilities, room for merchant services later, provider-neutral copy, agent-ready docs | 36-network multichain, hand-rolled Solana stack, payer-pays-gas, checkout that shows network/memo, Authentik self-hosting (APISIX adopted by ADR-012) |
 | 2 | **Vaquita** | Savings experience: personal goals, gamification (streaks, rewards), brand identity and mascot, DeFi complexity hidden, "principal is never at risk from our own mechanics" | Its exact pooled-penalty mechanic (payout depends on withdrawal order), Stellar stack |
 
 Evidence: `docs/research/cosmos-pay-deep-dive.md` §K, `docs/research/benchmarks-and-solana-infra.md` §2 and §7.
@@ -66,7 +66,7 @@ In scope:
 - **Round-up on payments** (see §4): the only bridge feature in the MVP, because it needs no delegation.
 - Sponsored fees and token-account rent (Kora v3 self-hosted with a locked policy, or the vendor's sponsorship).
 
-Out of scope for the MVP: recurring auto-save, auto-save on receive, AI agents, rebalancing, swaps beyond USDC↔USDT if needed, merchant API, cards.
+Out of scope for the MVP: recurring auto-save, auto-save on receive, AI agents, rebalancing, swaps beyond USDC↔USDT if needed, cards. The public third-party API is in the MVP (ADR-012).
 
 ## 3b. Savings experience (Vaquita reference, integral to the MVP)
 
@@ -125,7 +125,7 @@ From `docs/research/cosmos-pay-competitive-report.es.md` (checked against code; 
 3. **Idle auto-lock** of the vault session.
 4. **Plain naming** of recovery material ("recovery words", "backup file"), never "private key" or "seed" in normal flows.
 
-Repository layout: **superseded by [ADR-011](../adr/ADR-011-repository-strategy.md)** (one repository per tool). The original single-repository proposal is kept below for history; ADR-011 maps each folder to its repository (`apps/mobile` → `TakionPay-Wallet`; `apps/api` + `apps/worker` + `packages/domain` + `packages/adapters` → `TakionPay-Server`; `packages/solana` → `takionpay-solana`).
+Repository layout: **superseded by [ADR-011](../adr/ADR-011-repository-strategy.md)** (one repository per tool). The original single-repository proposal is kept below for history; ADR-011 maps each folder to its repository (`apps/mobile` → `TakionPay-Wallet`; `apps/api` + `apps/worker` + `packages/domain` + `packages/adapters` → `TakionPay-Community-Server`; `packages/solana` → `takionpay-solana`).
 
 ```text
 apps/mobile        Expo app

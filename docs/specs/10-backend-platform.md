@@ -30,14 +30,14 @@ A small, reliable backend whose core is a set of **financial intents** with decl
 
 In scope: intent store and state machines, HTTP API conventions (idempotency, errors, tenancy), outbound webhooks/outbox, inbound partner webhooks, chain detection and reconciliation, ledger projections, domain events, rules engine (suggestions only), rate limiting, OpenAPI.
 
-Out of scope: merchant API (PROJECT_PLAN §3 out of scope), APISIX/Authentik self-hosting (PROJECT_PLAN §1 "do not adopt"; cosmos-pay-deep-dive §K #7), multichain.
+Out of scope: Authentik self-hosting (ADR-012), multichain. The public third-party API, the APISIX gateway and `RequestIdentity` with `AUTH_MODE` are in scope (ADR-012); their requirements are not specified yet.
 
 ## 4. Components
 
 Repositories ([ADR-011](../adr/ADR-011-repository-strategy.md): one repository per tool; map Proposed; replaces the single-repository layout of PROJECT_PLAN §5b):
 
 ```text
-TakionPay-Server   HTTP API (intents, ramp, sponsorship policy) + worker (reconciliation, outbox,
+TakionPay-Community-Server   HTTP API (intents, ramp, sponsorship policy) + worker (reconciliation, outbox,
                    later the rules scheduler) + pure domain module (intents, state machines,
                    invariants) + ramp/venue adapters; publishes the OpenAPI document
 takionpay-solana   @solana/kit transaction builders and verifiers; signing guard
@@ -51,7 +51,7 @@ Cross-repository rules that apply to this platform: OpenAPI generated, CI-gated 
 | ID | Requirement | Source |
 |---|---|---|
 | PLT-001 | `research/pocs` MUST never be imported by apps. | PROJECT_PLAN §5b layout; `odd/tasks/takion-phase1-pocs.md` header |
-| PLT-002 | State machines and invariants MUST live in the pure domain module of `TakionPay-Server` (no framework imports, boundary enforced by lint) with tests on the graph. | PROJECT_PLAN §5b; cosmos-pay-deep-dive §K #1; ADR-011 |
+| PLT-002 | State machines and invariants MUST live in the pure domain module of `TakionPay-Community-Server` (no framework imports, boundary enforced by lint) with tests on the graph. | PROJECT_PLAN §5b; cosmos-pay-deep-dive §K #1; ADR-011 |
 | PLT-003 | Solana transaction builders and verifiers MUST use `@solana/kit` (no hand-rolled serializers). | PROJECT_PLAN §5b; research README §2 item 2 |
 | PLT-004 | Account, ramp and savings venue adapters MUST be capability-based: the account adapter exposes the account kind and capabilities (`ed25519` vs `smart-account`, `delegate-policy`, `rotate-authority`, `independent-recovery`) instead of one `signTransaction()`. | PROJECT_PLAN §5 item 3; ADR-001 "Consequences" |
 

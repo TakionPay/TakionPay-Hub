@@ -14,7 +14,8 @@ Each ADR states the context, the criteria, the alternatives, the evidence with d
 | [ADR-007](ADR-007-automation-permissions.md) | Automation permissions | Proposed: Subscriptions + own leash on A1; Swig for agents |
 | ADR-008 | Backend, RPC, storage, observability | Pending |
 | ADR-009 | AR regulatory posture and distribution | Blocking for production; needs counsel |
-| ADR-010 | License for our own code | Pending |
+| ADR-010 | License for our own code | Pending; ADR-012 sets AGPL-3.0 for the server and MIT/Apache-2.0 for the SDK |
 | [ADR-011](ADR-011-repository-strategy.md) | Repository strategy | Accepted: one repository per tool (polyrepo) with drift guards; repository map Proposed |
+| [ADR-012](ADR-012-public-api-gateway-identity.md) | Public API, gateway and developer identity | Accepted: public API in the MVP, APISIX from day one, Better Auth, AGPL server |
 
 Design notes: [QR payment and round-up](../design/qr-payment-and-round-up.md).

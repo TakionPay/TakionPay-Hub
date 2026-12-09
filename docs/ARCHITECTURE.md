@@ -50,8 +50,8 @@ flowchart LR
     App --- Guard1
   end
   subgraph Backend["Takion backend (trust: Takion, never holds user keys)"]
-    API["HTTP API<br/>TakionPay-Server: intents, ramp, sponsorship policy"]
-    Worker["Worker<br/>TakionPay-Server: reconciliation, outbox"]
+    API["HTTP API<br/>TakionPay-Community-Server: intents, ramp, sponsorship policy"]
+    Worker["Worker<br/>TakionPay-Community-Server: reconciliation, outbox"]
     DB[("Postgres<br/>(proposed)")]
     Guard2["Signing guard"]
     Sponsor["Fee payer / Kora<br/>(Open: ADR-006)"]
@@ -85,11 +85,12 @@ Components and repositories. **Decided:** one repository per tool with mandatory
 |---|---|---|---|
 | `TakionPay-Hub` (this repo) | Research, plan, ADRs, specs, glossary, compatibility matrix, POCs (`research/pocs`, never imported by other repos) | — | Exists (as `HyNuwa/takion` until moved to the TakionPay organisation) |
 | `TakionPay-Wallet` | Expo app: onboarding, recovery setup, Home (total / available / saving), send, receive, QR, add money, withdraw, savings, goals | `apps/mobile` | Proposed |
-| `TakionPay-Server` | HTTP API (intents, ramp, sponsorship policy) and worker (reconciliation, outbox, later the rules scheduler); pure domain module (intents, state machines, invariants); ramp and venue adapters; publishes the OpenAPI document | `apps/api`, `apps/worker`, `packages/domain`, `packages/adapters` | Proposed |
+| `TakionPay-Community-Server` | HTTP API (intents, ramp, sponsorship policy) and worker (reconciliation, outbox, later the rules scheduler); pure domain module (intents, state machines, invariants); ramp and venue adapters; publishes the OpenAPI document | `apps/api`, `apps/worker`, `packages/domain`, `packages/adapters` | Proposed |
 | `takionpay-solana` | `@solana/kit` transaction builders and verifiers; home of the signing guard (same minor version in wallet and server, ADR-011 G5) | `packages/solana` | Proposed |
 | `TakionPay-Recover` | Offline recovery tool, verifiable on its own, plus the `@takionpay/keys` package (BIP-39, derivation, backup file v1) used by the wallet | P16 `recover/` and `core/` | Proposed |
 | `TakionPay-SDK`, `TakionPay-MCP`, `TakionPay-Skill` | SDK generated from OpenAPI, MCP server, agent skill | — | Proposed |
 | `TakionPay-Programs` | On-chain programs (Phase 2) | — | Proposed, later |
+| `TakionPay-Developer-Platform` | Developer dashboard (API keys, webhooks, logs), docs, hosted checkout. The API is public for third-party developers (user decision 2026-12-05) in the MVP (ADR-012); no client request goes through this platform (ADR-011 "Request path") | — | Proposed, MVP |
 
 Library direction: `@solana/kit` + Solana Pay reference keys, not a hand-rolled Solana stack (`docs/research/README.md` §2 item 2). Load the `solana-dev` skill before Solana code (`docs/HANDOFF.md`).
 
