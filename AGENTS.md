@@ -16,7 +16,7 @@ Never read or print the repo-root `.env`. Live partner calls are run by the user
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues for HyNuwa/takion via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues are tracked in GitHub Issues for TakionPay/TakionPay-Hub via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

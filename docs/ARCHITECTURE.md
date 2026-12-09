@@ -83,7 +83,7 @@ Components and repositories. **Decided:** one repository per tool with mandatory
 
 | Repository | Responsibility | Was (old layout) | Status |
 |---|---|---|---|
-| `TakionPay-Hub` (this repo) | Research, plan, ADRs, specs, glossary, compatibility matrix, POCs (`research/pocs`, never imported by other repos) | — | Exists (as `HyNuwa/takion` until moved to the TakionPay organisation) |
+| `TakionPay-Hub` (this repo) | Research, plan, ADRs, specs, glossary, compatibility matrix, POCs (`research/pocs`, never imported by other repos) | — | Exists (`TakionPay/TakionPay-Hub`, moved 2026-12-08) |
 | `TakionPay-Wallet` | Expo app: onboarding, recovery setup, Home (total / available / saving), send, receive, QR, add money, withdraw, savings, goals | `apps/mobile` | Proposed |
 | `TakionPay-Community-Server` | HTTP API (intents, ramp, sponsorship policy) and worker (reconciliation, outbox, later the rules scheduler); pure domain module (intents, state machines, invariants); ramp and venue adapters; publishes the OpenAPI document | `apps/api`, `apps/worker`, `packages/domain`, `packages/adapters` | Proposed |
 | `takionpay-solana` | `@solana/kit` transaction builders and verifiers; home of the signing guard (same minor version in wallet and server, ADR-011 G5) | `packages/solana` | Proposed |

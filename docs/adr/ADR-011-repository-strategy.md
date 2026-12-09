@@ -109,7 +109,7 @@ Not adopted for now: Cosmos Pay's app bridge (`cosmos-app-bridge`, an iframe `po
 
 ## Open questions
 
-1. **Organisation setup.** The organisation **TakionPay** exists on GitHub (2026-12-08); the hub still lives at `HyNuwa/takion` until it is transferred and renamed to `TakionPay-Hub`.
+1. **Organisation setup.** The organisation **TakionPay** exists on GitHub (2026-12-08); the hub was transferred and renamed to `TakionPay/TakionPay-Hub` the same day. Created on 2026-12-08: `TakionPay-Community-Server` (AGPL-3.0), `TakionPay-Wallet`, `TakionPay-Developer-Platform`, `TakionPay-SDK`, `TakionPay-MCP` and `TakionPay-Skill` (names reserved, built on the SDK later), `.github`. `TakionPay-Recover` and `takionpay-solana` are created when their code is extracted from P16.
 2. **Package scope** `@takionpay/*` on npm, subject to availability.
 3. **Licenses** per repository: ADR-010.
 4. **Ramp/venue adapters** and the **domain module** stay inside `TakionPay-Community-Server` until a second consumer needs them.
